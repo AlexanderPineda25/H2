@@ -52,16 +52,11 @@ public class CursoProfesorDAO {
         }
     }
 
-    // Método para listar todas las asignaciones
-    // Este método es crucial para que la clase CursosProfesores funcione
-    // Código de CursoProfesorDAO, solo el método listarCursoProfesores()
-// El resto de la clase se mantiene igual.
-
     public List<CursoProfesor> listarCursoProfesores() {
         List<CursoProfesor> lista = new ArrayList<>();
-        // Consulta SQL compleja para obtener todos los datos del objeto CursoProfesor
+        // ✅ Se eliminó la selección de cp.id de la consulta SQL
         String sql = "SELECT " +
-                "cp.id AS cp_id, cp.anio, cp.semestre, " +
+                "cp.anio, cp.semestre, " +
                 "c.id AS curso_id, c.nombre AS curso_nombre, c.activo AS curso_activo, " +
                 "pro.id AS programa_id, pro.nombre AS programa_nombre, pro.duracion AS programa_duracion, pro.registro AS programa_registro, " +
                 "f.id AS facultad_id, f.nombre AS facultad_nombre, " +
@@ -120,6 +115,7 @@ public class CursoProfesorDAO {
                         rs.getBoolean("curso_activo")
                 );
                 // ✅ Se crea el objeto CursoProfesor con el orden y número de parámetros correctos
+                //    (sin el ID de la tabla de enlace)
                 CursoProfesor cursoProfesor = new CursoProfesor(
                         profesor,
                         rs.getInt("anio"),

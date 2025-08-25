@@ -1,0 +1,25 @@
+2025-08-24 23:45:32.599640-05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "CP.ID" no encontrada
+Column "CP.ID" not found; SQL statement:
+SELECT cp.id AS cp_id, cp.anio, cp.semestre, c.id AS curso_id, c.nombre AS curso_nombre, c.activo AS curso_activo, pro.id AS programa_id, pro.nombre AS programa_nombre, pro.duracion AS programa_duracion, pro.registro AS programa_registro, f.id AS facultad_id, f.nombre AS facultad_nombre, pp.id AS decano_id, pp.nombre AS decano_nombre, pp.apellido AS decano_apellido, pp.correo AS decano_correo, p.id AS profesor_id, p.nombre AS profesor_nombre, p.apellido AS profesor_apellido, p.correo AS profesor_correo FROM CursoProfesor cp JOIN Curso c ON cp.curso_id = c.id JOIN Profesor prof ON cp.profesor_id = prof.id JOIN Persona p ON prof.id = p.id JOIN Programa pro ON c.programa_id = pro.id JOIN Facultad f ON pro.facultad_id = f.id LEFT JOIN Persona pp ON f.decano_id = pp.id [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.expression.Alias.optimize(Alias.java:52)
+	at org.h2.command.query.Select.prepareExpressions(Select.java:1170)
+	at org.h2.command.query.Query.prepare(Query.java:218)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:316)
+	at POO.Persistencia.CursoProfesorDAO.listarCursoProfesores(CursoProfesorDAO.java:73)
+	at POO.CursosProfesores.cargarDatos(CursosProfesores.java:22)
+	at POO.Main.menuAsignaciones(Main.java:191)
+	at POO.Main.menuCursos(Main.java:118)
+	at POO.Main.main(Main.java:32)

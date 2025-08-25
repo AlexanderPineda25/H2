@@ -14,7 +14,7 @@ public class EstudianteDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
-                return rs.next(); // Retorna true si la persona con ese ID existe
+                return rs.next();
             }
         } catch (SQLException e) {
             System.err.println("❌ Error al verificar si existe la persona: " + e.getMessage());
@@ -36,9 +36,9 @@ public class EstudianteDAO {
 
             stmt.setInt(1, id);
             stmt.setInt(2, programaId);
-            stmt.setDouble(3, 0.0); // Valor predeterminado para 'codigo'
-            stmt.setBoolean(4, true); // Valor predeterminado para 'activo'
-            stmt.setDouble(5, 0.0); // Valor predeterminado para 'promedio'
+            stmt.setDouble(3, 0.0);
+            stmt.setBoolean(4, true);
+            stmt.setDouble(5, 0.0);
 
             stmt.executeUpdate();
             System.out.println("✅ Estudiante agregado correctamente.");
@@ -47,8 +47,6 @@ public class EstudianteDAO {
             e.printStackTrace();
         }
     }
-
-// Este es el método completo que debes reemplazar en tu clase EstudianteDAO
 
     public List<Estudiante> obtenerEstudiantes() {
         List<Estudiante> estudiantes = new ArrayList<>();
